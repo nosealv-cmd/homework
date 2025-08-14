@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Registro</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #eee;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #aaa;
+      width: 280px;
+    }
+    input, label {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    input[type="checkbox"] {
+      width: auto;
+      display: inline-block;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    .toggle {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<form id="loginForm">
+  <h3>Iniciar Sesión</h3>
+  <input type="text" id="loginUser" placeholder="Usuario" required>
+  <input type="password" id="loginPass" placeholder="Contraseña" required>
+  <label><input type="checkbox" id="remember"> Recordar contraseña</label>
+  <button type="submit">Entrar</button>
+  <div class="toggle"><a href="#" onclick="toggleForms()">Registrarse</a></div>
+</form>
+
+<form id="registerForm" style="display:none">
+  <h3>Registro</h3>
+  <input type="text" id="name" placeholder="Nombre completo" required>
+  <input type="text" id="user" placeholder="Usuario" required>
+  <input type="email" id="email" placeholder="Correo" required>
+  <input type="tel" id="phone" placeholder="Teléfono" required>
+  <input type="password" id="pass1" placeholder="Contraseña" required>
+  <input type="password" id="pass2" placeholder="Confirmar contraseña" required>
+  <label><input type="checkbox" id="terms"> Acepto los términos</label>
+  <div class="error" id="regError"></div>
+  <button type="submit">Registrarse</button>
+  <div class="toggle"><a href="#" onclick="toggleForms()">Volver</a></div>
+</form>
+
+<script>
+  function toggleForms() {
+    const login = document.getElementById("loginForm");
+    const register = document.getElementById("registerForm");
+    login.style.display = login.style.display === "none" ? "block" : "none";
+    register.style.display = register.style.display === "none" ? "block" : "none";
+    document.getElementById("regError").innerText = "";
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("loginUser").value;
+    const p = document.getElementById("loginPass").value;
+    if (!u || !p) alert("Completa todos los campos.");
+    else alert("Login exitoso (simulado)");
+  });
+
+  document.getElementById("registerForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const p1 = document.getElementById("pass1").value;
+    const p2 = document.getElementById("pass2").value;
+    const terms = document.getElementById("terms").checked;
+    const err = document.getElementById("regError");
+
+    if (p1 !== p2) {
+      err.textContent = "Las contraseñas no coinciden.";
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      err.textContent = "Correo inválido.";
+    } else if (!/^\d{7,15}$/.test(phone)) {
+      err.textContent = "Teléfono inválido.";
+    } else if (!terms) {
+      err.textContent = "Acepta los términos.";
+    } else {
+      err.textContent = "";
+      alert("Registro exitoso (simulado)");
+      toggleForms();
+    }
+  });
+</script>
+
+</body>
+</html>
